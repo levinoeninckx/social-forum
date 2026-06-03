@@ -1,0 +1,5 @@
+<h2>{{ topic().title }}</h2>
+
+@for (post of topic().posts; track $index) {
+    <p>{{ post.user.userName }}: {{ post.content }}</p>
+}
