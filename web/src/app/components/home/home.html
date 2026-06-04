@@ -1,1 +1,7 @@
-<p>Home page</p>
+<h2>Topics</h2>
+<a href="/topic/create">create new topic</a>
+@for (topic of this.topics(); track $index) {
+    <div>
+        <a [href]="'topic/'+topic.id">{{ topic.title }}</a>  
+    </div>
+}

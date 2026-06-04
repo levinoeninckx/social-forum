@@ -8,20 +8,9 @@ using SocialForum.Api.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-builder.Services.ConfigureHttpJsonOptions(options =>
-    options.SerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
-
-builder.Services.AddDbContext<ForumContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("SocialForum")));
-
-// Setup Identity
+builder.Services.AddAuthorization();
 builder.Services
-    .AddIdentity<User, IdentityRole<Guid>>()
+    .AddIdentity<User, IdentityRole>()
     .AddEntityFrameworkStores<ForumContext>();
 
 builder.Services.Configure<IdentityOptions>(options =>
@@ -36,11 +25,23 @@ builder.Services.Configure<IdentityOptions>(options =>
     options.Stores.MaxLengthForKeys = 128;
 });
 
-builder.Services.AddAuthentication();
-builder.Services.AddAuthorization();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+});
 
-builder.Services.AddScoped<UserManager<User>>();
-builder.Services.AddScoped<SignInManager<User>>();
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
+
+builder.Services.AddDbContext<ForumContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("SocialForum")));
 
 // Cors
 if (builder.Environment.IsDevelopment())
@@ -60,24 +61,36 @@ if (builder.Environment.IsDevelopment())
 
 var app = builder.Build();
 
+app.MapSignInEndpoint();
+app.MapRegisterEndpoint();
+app.MapGet("/auth/me", async (HttpContext context, UserManager<User> mgr) =>
+    {
+        var user = await mgr.GetUserAsync(context.User);
+        if (user == null)
+            return Results.Unauthorized();
+
+        return Results.Ok(new
+        {
+            user.Id,
+            user.UserName,
+        });
+    })
+    .WithName("GetMe")
+    .AllowAnonymous();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.MapSwagger().RequireAuthorization();
 }
 
-// app.UseHttpsRedirection();
+app.UseCors("Angular");
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.MapTopicEndpoints();
 
-app.MapSignInEndpoint();
-app.MapRegisterEndpoint();
-app.MapCreateTopic();
-app.MapGetAllTopics();
-app.MapGetTopicById();
-app.MapCreatePost();
-app.UseCors("Angular");
 app.Run();

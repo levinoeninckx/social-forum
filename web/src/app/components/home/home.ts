@@ -11,7 +11,6 @@ export class Home implements OnInit {
   ngOnInit(): void {
     const sub = this.http.get<Topic[]>("http://localhost:5165/topics")
       .subscribe(res => {
-        console.log(res);
         this.topics.set(res);
       });
   }

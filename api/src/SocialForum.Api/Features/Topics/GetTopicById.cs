@@ -24,7 +24,7 @@ public static class GetTopicById
 
             return Results.Ok(topic);
         })
-        .RequireAuthorization()
-        .WithName("GetTopicById");
+        .WithName("GetTopicById")
+        .RequireAuthorization();
     }
 }

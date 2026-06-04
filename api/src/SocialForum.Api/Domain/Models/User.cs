@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace SocialForum.Api.Domain.Models;
 
-public sealed class User : IdentityUser<Guid>
+public sealed class User : IdentityUser
 {
     public ICollection<IdentityRole<Guid>> Roles { get; set; } = [];
     public ICollection<Post> Posts { get; private set; } = [];

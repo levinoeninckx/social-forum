@@ -11,8 +11,8 @@ public static class CreatePost
 
     public static void MapCreatePost(this IEndpointRouteBuilder builder)
     {
-        builder.MapPost("/topics/{topicId:guid}/posts", async (
-                [FromBody] CreatePostRequest request, 
+         builder.MapPost("/topics/{topicId:guid}/posts", async (
+                [FromBody] CreatePostRequest request,
                 [FromRoute]Guid topicId, 
                 ForumContext ctx, 
                 UserManager<User> mgr,

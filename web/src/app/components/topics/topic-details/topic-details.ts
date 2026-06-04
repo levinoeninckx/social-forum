@@ -6,7 +6,7 @@ import { Topic } from '../../../types/topic';
 @Component({
   selector: 'app-topic-details',
   imports: [],
-  templateUrl: './topic-details.html',
+templateUrl: './topic-details.html',
   styleUrl: './topic-details.css',
 })
 export class TopicDetails implements OnInit {
