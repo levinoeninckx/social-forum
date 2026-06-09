@@ -1,0 +1,22 @@
+.form{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    gap: 10px;
+}
+.form>input {
+    font-size: 1.2rem;
+    border-radius: 5px;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid black;
+}
+
+.form>button{
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-radius: 5px;
+    width: fit-content;
+}

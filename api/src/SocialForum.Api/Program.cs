@@ -40,8 +40,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 
+var connectionString = builder.Configuration.GetConnectionString("SocialForum") ?? throw new Exception("SocialForum connection string not found");
 builder.Services.AddDbContext<ForumContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("SocialForum")));
+    options.UseNpgsql(connectionString));
 
 // Cors
 if (builder.Environment.IsDevelopment())

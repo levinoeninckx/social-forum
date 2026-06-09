@@ -30,8 +30,7 @@ export class Login {
       )
       .subscribe(res => {
         if(res.ok){
-          console.log(res);
-          this.router.createUrlTree(['/']);
+          this.router.navigateByUrl('/');
         }
       });
   }

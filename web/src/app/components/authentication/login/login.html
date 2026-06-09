@@ -1,7 +1,6 @@
-<form>
-    <label for="username">Username</label>
-    <input [formField]="loginForm.username" id="username" type="text">
-    <label for="password">Password</label>
-    <input [formField]="loginForm.password" id="password" type="password">
+<form class="form">
+    <input [formField]="loginForm.username" id="username" type="text" placeholder="username">
+    <input [formField]="loginForm.password" id="password" type="password" placeholder="password">
     <button (click)="onSubmit()" type="button">Login</button>
 </form>
+<p>Don't have an account? create one <a href="/register">here</a></p>

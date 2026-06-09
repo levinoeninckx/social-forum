@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <UserSecretsId>45c67eb3-d900-4c53-8776-dc2263211d95</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
