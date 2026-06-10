@@ -1,7 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Topic } from '../../../types/topic';
+import { form } from '@angular/forms/signals';
+import { TopicService } from '../../../services/topic-service';
 
 @Component({
   selector: 'app-topic-details',
@@ -11,15 +12,17 @@ templateUrl: './topic-details.html',
 })
 export class TopicDetails implements OnInit {
   private route = inject(ActivatedRoute);
-  private http = inject(HttpClient);
+  private topicService = inject(TopicService);
   topicId = "";
   public topic = signal({} as Topic);
+  postForm = form(signal<string>(""));
+
   constructor(){
     this.topicId = String(this.route.snapshot.params['id']);
   }
 
   ngOnInit(): void {
-    const sub = this.http.get<Topic>("http://localhost:5165/topics/"+this.topicId, { withCredentials: true })
+    this.topicService.getTopicById(this.topicId)
       .subscribe(res => this.topic?.set(res));
   }
 }

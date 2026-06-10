@@ -3,3 +3,13 @@
 @for (post of topic().posts; track $index) {
     <p>{{ post.user.userName }}: {{ post.content }}</p>
 }
+
+<form>
+    <div class="post-form-top">
+        <span>Reply</span>
+    </div>
+    <textarea cols="100" rows="10"></textarea>
+    <div class="post-form-bottom">
+        <button type="submit">Post</button>
+    </div>
+</form>
